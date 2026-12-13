@@ -30,6 +30,8 @@ h1,h2,h3{font-weight:800;line-height:1.3;text-wrap:balance;margin:0}h1{font-size
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--k);background:transparent;font-weight:700}.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.d{border-color:var(--red);color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The shared sign-in screen and Devices panel (meshari-auth.js, .ma-root) are in English: keep them left to right inside this Arabic page. */
+html .ma-root{direction:ltr;text-align:left;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -256,7 +258,7 @@ const PDOC='projects/main',ECOL=PDOC+'/entries',NCOL=PDOC+'/notes',DEFNAME='Shuw
 const okC=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#6b7280';
 const okD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const dec=c=>({KWD:3,BHD:3,OMR:3}[c]??2);
-const VERSION='1.0.0',TBL='sh70_records';
+const VERSION='1.0.1',TBL='sh70_records';
 const S={sb:null,uid:null,ready:false,proj:null,entries:new Map(),notes:new Map(),view:'summary',cat:'all',q:'',lim:300,open:null,lastCat:null};
 const P=()=>S.proj||normP({});
 const cur=()=>P().cur;
