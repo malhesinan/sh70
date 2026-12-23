@@ -141,7 +141,6 @@ button.row:hover{background:var(--card)}
   <p class="mute" id="status"></p>
   <button class="btn" id="rep" type="button">تنزيل تقرير</button>
   <button class="btn" id="dl" type="button">تنزيل CSV</button>
-  <button class="btn" id="cp" type="button">نسخ CSV</button>
   <p class="mute ver" id="ver"></p>
 </div>
 </footer>
@@ -324,7 +323,7 @@ const PDOC='projects/main',ECOL=PDOC+'/entries',NCOL=PDOC+'/notes',DEFNAME='Shuw
 const okC=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#6b7280';
 const okD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const dec=c=>({KWD:3,BHD:3,OMR:3}[c]??2);
-const VERSION='1.2.0',TBL='sh70_records';
+const VERSION='1.2.1',TBL='sh70_records';
 const S={sb:null,uid:null,ready:false,proj:null,entries:new Map(),notes:new Map(),view:'summary',cat:'all',q:'',lim:300,open:null,lastCat:null};
 const P=()=>S.proj||normP({});
 const cur=()=>P().cur;
@@ -620,13 +619,12 @@ $('#psheet').addEventListener('click',e=>{const t=e.target.closest('button');if(
   if(t.dataset.rc!=null){draft.cats.splice(+t.dataset.rc,1);renderDraft()}
   else if(t.dataset.cc!=null){const c=draft.cats[+t.dataset.cc];c.color=PAL[(PAL.indexOf(c.color)+1)%PAL.length];t.style.setProperty('--c',c.color)}});
 $('#p-addc').onclick=()=>{draft.cats.push({id:uid(),name:'',color:PAL[draft.cats.length%PAL.length]});renderDraft();const ins=$('#p-cs').querySelectorAll('input');ins[ins.length-1]?.focus()};
-$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csvText());toast('تم نسخ CSV — الصقه في Excel')}catch(e){toast('النسخ غير متاح هنا')}};
 $('#dl').onclick=()=>{
   try{const name=(P().name.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'ledger')+' '+today()+'.csv';
     const url=URL.createObjectURL(new Blob(['﻿'+csvText()],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),30000)}
-  catch(e){toast('التنزيل غير متاح هنا — استخدم نسخ CSV')}};
+  catch(e){toast('التنزيل غير متاح هنا')}};
 function confirmOut(b){if(!b.dataset.armed){const t=b.textContent;arm(b,true,'','اضغط مرة أخرى لتسجيل الخروج');setTimeout(()=>arm(b,false,t),4000);return}
   b.disabled=true;MeshariAuth.signOut()}
 $('#p-devs').onclick=()=>{closeSheet();MeshariAuth.openDevices()};
