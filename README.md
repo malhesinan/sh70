@@ -3,7 +3,7 @@
 Arabic expense ledger for the Shuwaikh 70 project: payments by category (date, amount, description), a summary of total spent by category, notes for amounts still owed on contracts, search, CSV export, and designed PDF and Excel reports. Part of meshari.app.
 
 - Live: https://sh70.meshari.app
-- Files: `index.html` (the app) and `meshari-auth.js` (shared sign-in for all meshari.app apps, v1.2.0, unchanged copy). Keep them in the same folder.
+- Files: `index.html` (the app) and `meshari-auth.js` (shared sign-in for all meshari.app apps, v1.2.1, unchanged copy). Keep them in the same folder.
 - Reports (1.2.0): `sh70-reports.js` builds the PDF and Excel files on the device from the ledger on screen (nothing is uploaded). It is loaded only when a report is downloaded (footer → تنزيل تقرير). Excel: 5 right-to-left sheets (الملخص, التفصيل, الدفعات, شهري, العقود) with live formulas and a monthly chart. PDF: A4 pages drawn with `vendor/html2canvas.min.js` (html2canvas 1.4.1, MIT, see `vendor/html2canvas-LICENSE.txt`).
 - Icons: `apple-touch-icon.png` (iPhone Home Screen), `icon-192.png` / `icon-512.png` / `icon-maskable-512.png` + `manifest.webmanifest` (Android, installed app), `icon.svg` (browser tab).
 - Data lives only in Supabase (project "Meshari Applications", table `sh70_records`; kinds `project` (id `main`: name, currency, categories), `entries`, `notes`), protected by row level security: only the owner's account, on a signed-in device, can read or write it. The publishable key in the code is meant to be public.
