@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WRfyA7InPuMaM6leu+FZef14CyF/Q2X19Gk+ps1y33Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shuwaikh 70 Ledger</title>
 <meta name="robots" content="noindex, nofollow">
@@ -323,7 +324,7 @@ const PDOC='projects/main',ECOL=PDOC+'/entries',NCOL=PDOC+'/notes',DEFNAME='Shuw
 const okC=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#6b7280';
 const okD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const dec=c=>({KWD:3,BHD:3,OMR:3}[c]??2);
-const VERSION='1.2.1',TBL='sh70_records';
+const VERSION='1.2.2',TBL='sh70_records';
 const S={sb:null,uid:null,ready:false,proj:null,entries:new Map(),notes:new Map(),view:'summary',cat:'all',q:'',lim:300,open:null,lastCat:null};
 const P=()=>S.proj||normP({});
 const cur=()=>P().cur;
